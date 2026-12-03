@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VeriCard — Vérification Transcash &amp; PCS Mastercard</title>
+<meta name="description" content="Contrôlez de 1 à 10 cartes Transcash / PCS Mastercard et générez une fiche PDF récapitulative. 100 % local, aucune donnée envoyée." />
+<meta name="theme-color" content="#070a12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5a524'/%3E%3Ctext x='32' y='46' font-family='Arial' font-size='38' font-weight='bold' text-anchor='middle' fill='%2314100a'%3EV%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-type="transcash" data-multi="false">
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">V</span>
+    <div class="brand-text">
+      <strong>VeriCard</strong>
+      <span>Transcash &amp; PCS Mastercard</span>
+    </div>
+  </div>
+  <span class="badge-offline"><span class="dot"></span>100 % local — aucune donnée envoyée</span>
+</header>
+
+<main class="layout">
+  <!-- ================= FORMULAIRE ================= -->
+  <section class="panel panel--form" aria-labelledby="form-title">
+    <h2 id="form-title" class="sr-only">Formulaire de vérification</h2>
+
+    <form id="card-form" novalidate autocomplete="off">
+      <div class="tabs" role="tablist" aria-label="Type de carte">
+        <button type="button" class="tab is-active" role="tab" id="tab-transcash"
+                aria-selected="true" aria-controls="panel-transcash" data-type="transcash">
+          Transcash
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-pcs"
+                aria-selected="false" aria-controls="panel-pcs" data-type="pcs">
+          PCS Mastercard
+        </button>
+      </div>
+
+      <div class="count-row">
+        <span class="count-label" id="count-label">Nombre de tickets</span>
+        <div class="stepper" role="group" aria-labelledby="count-label">
+          <button type="button" id="count-minus" aria-label="Retirer un ticket">−</button>
+          <output id="count-value" aria-live="polite">1</output>
+          <button type="button" id="count-plus" aria-label="Ajouter un ticket">+</button>
+        </div>
+      </div>
+
+      <!-- Champs générés : un bloc par ticket -->
+      <div class="tickets" id="tickets" data-panel="transcash"></div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="holder">Titulaire <span class="hint">optionnel</span></label>
+          <input id="holder" type="text" maxlength="60" placeholder="Nom et prénom" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="email">Adresse email <span class="hint">optionnel</span></label>
+          <input id="email" type="email" maxlength="120" placeholder="client@exemple.fr"
+                 inputmode="email" autocomplete="off" />
+        </div>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <button class="btn btn--primary" type="submit" id="submit-btn">
+        Vérifier le ticket
+      </button>
+    </form>
+
+    <p class="fine-print">
+      Le contrôle est structurel (longueur, lettres/chiffres, expiration). Il ne consulte ni le solde,
+      ni l’activation, ni le serveur de l’émetteur. 10 tickets maximum par vérification.
+    </p>
+  </section>
+
+  <!-- ================= RÉSULTAT ================= -->
+  <aside class="panel panel--result" aria-labelledby="result-title">
+    <h2 id="result-title" class="sr-only">Résultat de la vérification</h2>
+
+    <div class="card-visual" id="card-visual" data-type="transcash">
+      <div class="card-art" id="card-art" role="img" aria-label="Visuel de la carte Transcash"></div>
+      <div class="card-top">
+        <span class="card-brand" id="card-brand">TRANS CASH</span>
+      </div>
+      <div class="card-number" id="card-number">•••• •••• •••• ••</div>
+      <div class="card-bottom">
+        <div class="card-meta">
+          <span class="card-label">Titulaire</span>
+          <span id="card-holder">—</span>
+        </div>
+        <div class="card-meta">
+          <span class="card-label">Expiration</span>
+          <span id="card-exp">—</span>
+        </div>
+        <div class="card-meta">
+          <span class="card-label">Réseau</span>
+          <span id="card-network">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-summary" id="ticket-summary" hidden>
+      <div class="summary-top">
+        <span class="summary-badge">TICKETS</span>
+        <span class="summary-count" id="summary-count">0 ticket</span>
+      </div>
+      <div class="summary-stats">
+        <div class="summary-stat"><strong id="summary-ok">0</strong><span>conformes</span></div>
+        <div class="summary-stat"><strong id="summary-warn">0</strong><span>à vérifier</span></div>
+      </div>
+      <div class="summary-lines">
+        <div class="summary-row"><span>Total</span><strong id="summary-amount">—</strong></div>
+        <div class="summary-row"><span>Identifiant</span><code id="summary-id">—</code></div>
+      </div>
+    </div>
+
+    <div class="status" id="status-block" hidden>
+      <div class="status-row">
+        <span>Format</span>
+        <span class="pill" id="st-format">—</span>
+      </div>
+      <div class="status-row">
+        <span>Expiration</span>
+        <span class="pill" id="st-exp">—</span>
+      </div>
+      <div class="status-row">
+        <span>Statut global</span>
+        <span class="pill" id="st-overall">—</span>
+      </div>
+      <div class="status-row">
+        <span>Identifiant</span>
+        <code id="st-id">—</code>
+      </div>
+      <ul class="issues" id="issues" hidden></ul>
+    </div>
+
+    <div class="ticket-results" id="ticket-results" hidden>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Numéro</th><th>Exp.</th><th>Montant</th><th>Contrôles</th><th>Statut</th></tr>
+          </thead>
+          <tbody id="ticket-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn--primary" id="btn-pdf" disabled>
+        Télécharger le PDF
+      </button>
+      <button type="button" class="btn" id="btn-png" disabled>
+        Exporter la carte (PNG)
+      </button>
+      <button type="button" class="btn btn--ghost" id="btn-reset">
+        Réinitialiser
+      </button>
+    </div>
+  </aside>
+</main>
+
+<!-- ================= HISTORIQUE ================= -->
+<section class="panel panel--history" id="history-panel" hidden>
+  <div class="history-head">
+    <h2>Vérifications de la session</h2>
+    <span class="hint">Stockage en mémoire uniquement — effacé au rechargement</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Heure</th><th>Type</th><th>Ticket / détail</th><th>Statut</th><th>Identifiant</th></tr>
+      </thead>
+      <tbody id="history-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>
+    <strong>Usage légitime uniquement.</strong> Cet outil ne contacte aucun serveur émetteur,
+    ne génère aucun numéro et n’accède à aucun compte. N’utilisez que des cartes dont vous êtes
+    titulaire ou que vous êtes autorisé à traiter.
+  </p>
+  <p class="tiny">
+    Les PDF contiennent les numéros complets : conservez-les et transmettez-les par un canal sécurisé.
+  </p>
+  <p class="tiny">VeriCard v3 — fonctionne hors ligne, sans dépendance externe.</p>
+</footer>
+
+<noscript>
+  <p class="noscript">Activez JavaScript pour utiliser le vérificateur.</p>
+</noscript>
+
+<script src="assets/card-images.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
