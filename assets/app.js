@@ -1,5 +1,5 @@
 /* ============================================================
-   VeriCard — logique applicative
+   Vérificard — logique applicative
    100 % local : aucun appel réseau, aucune dépendance externe.
    ============================================================ */
 (() => {
@@ -286,7 +286,7 @@
   function drawFooter(doc, id) {
     const { W, M } = doc;
     doc.line(M, 108, W - 2 * M, [0.85, 0.88, 0.93]);
-    doc.text(M, 90, 'VeriCard — outil de contrôle local', { size: 8.5, color: PDF_MUTED });
+    doc.text(M, 90, 'Vérificard — outil de contrôle local', { size: 8.5, color: PDF_MUTED });
     doc.textRight(W - M, 90, id, { size: 8.5, color: PDF_MUTED });
   }
 
