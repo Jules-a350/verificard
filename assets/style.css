@@ -435,13 +435,8 @@ body[data-type="pcs"] .btn--primary {
 .issues li { margin: 4px 0; }
 
 .mail-status {
-  margin: 12px 0 0;
-  font-size: 12px;
-  color: var(--muted);
+  display: none !important;
 }
-
-.mail-status--ok { color: var(--ok); }
-.mail-status--bad { color: var(--bad); }
 
 /* ---------- résumé multi-tickets ---------- */
 .ticket-summary {
