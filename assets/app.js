@@ -671,8 +671,8 @@
     grid.appendChild(fieldWrap(
       `tk-${n}-number`,
       isPcs ? 'Numéro' : 'Code',
-      isPcs ? '10 caractères (A–Z, 0–9)' : '12 caractères (A–Z, 0–9)',
-      () => makeInput('number', `tk-${n}-number`, isPcs ? 'AB12 CD34 EF' : 'A1B2 C3D4 E5F6', 24, data.number)
+      isPcs ? '10 caractères (A–Z, 0–9)' : '12 chiffres (0–9)',
+      () => makeInput('number', `tk-${n}-number`, isPcs ? 'AB12 CD34 EF' : '1234 5678 9012', 24, data.number)
     ));
 
     grid.appendChild(fieldWrap(
@@ -1046,8 +1046,10 @@
         showError(`Renseignez le code du ${label}.`);
         return;
       }
-      if (!/^[A-Z0-9]+$/.test(number)) {
-        showError(`Le code du ${label} ne doit contenir que des lettres et des chiffres.`);
+      if (isPcs ? !/^[A-Z0-9]+$/.test(number) : !/^\d+$/.test(number)) {
+        showError(isPcs
+          ? `Le numéro du ${label} ne doit contenir que des lettres et des chiffres.`
+          : `Le code du ${label} ne doit contenir que des chiffres.`);
         return;
       }
       if (number.length !== expected) {
@@ -1202,11 +1204,12 @@
   /* ----------------------------------------------------------
      Saisie live
      ---------------------------------------------------------- */
-  function reformat(input, size) {
+  function reformat(input, size, digitsOnly) {
+    const disallowed = digitsOnly ? /[^0-9]/g : /[^A-Z0-9]/g;
     const raw = input.value;
     const caret = input.selectionStart ?? raw.length;
-    const charsBefore = normalizeCode(raw.slice(0, caret)).replace(/[^A-Z0-9]/g, '').length;
-    const clean = normalizeCode(raw).replace(/[^A-Z0-9]/g, '').slice(0, 24);
+    const charsBefore = normalizeCode(raw.slice(0, caret)).replace(disallowed, '').length;
+    const clean = normalizeCode(raw).replace(disallowed, '').slice(0, 24);
 
     let out = '';
     for (let i = 0; i < clean.length; i += 1) {
@@ -1249,7 +1252,7 @@
     if (!(input instanceof HTMLInputElement)) return;
     const role = input.dataset.role;
 
-    if (role === 'number') reformat(input, 4);
+    if (role === 'number') reformat(input, 4, state.type !== 'pcs');
     if (role === 'exp') {
       const clean = digits(input.value).slice(0, 4);
       input.value = clean.length > 2 ? `${clean.slice(0, 2)}/${clean.slice(2)}` : clean;
