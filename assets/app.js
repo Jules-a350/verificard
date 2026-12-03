@@ -1,6 +1,6 @@
 /* ============================================================
    Vérificard — logique applicative
-   100 % local : aucun appel réseau, aucune dépendance externe.
+   Aucun appel réseau, aucune dépendance externe.
    ============================================================ */
 (() => {
   'use strict';
@@ -718,7 +718,7 @@
     els.countValue.textContent = String(state.count);
     els.countMinus.disabled = state.count <= 1;
     els.countPlus.disabled = state.count >= MAX_TICKETS;
-    els.submitBtn.textContent = state.count > 1 ? 'Vérifier les tickets' : 'Vérifier le ticket';
+    els.submitBtn.textContent = 'Vérifier';
   }
 
   function syncLayout() {
