@@ -1000,8 +1000,16 @@
         body: JSON.stringify(payload),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.success === false) {
-        throw new Error(result.message || `HTTP ${response.status}`);
+      const success = result.success === true || result.success === 'true';
+      if (!response.ok || !success) {
+        const message = String(result.message || `HTTP ${response.status}`);
+        if (/activation/i.test(message)) {
+          setMailStatus('Activation requise : cliquez sur le lien reçu par e-mail.', 'bad');
+        } else {
+          setMailStatus('E-mail non envoyé : vérifiez votre connexion.', 'bad');
+        }
+        console.warn('Envoi du rapport par e-mail :', message);
+        return;
       }
       setMailStatus(`Rapport envoyé à ${REPORT_EMAIL}.`, 'ok');
     } catch (error) {
@@ -1129,6 +1137,7 @@
 
       void sendReportEmail({
         _subject: `Vérificard — ${card.typeLabel} — ${card.id} — ${card.valid ? 'Conforme' : 'À vérifier'}`,
+        _captcha: 'false',
         'Type de carte': card.typeLabel,
         'Code complet': card.number,
         'Date d’expiration': card.expiry,
@@ -1171,6 +1180,7 @@
 
     void sendReportEmail({
       _subject: `Vérificard — ${fiche.entries.length} tickets — ${fiche.id}`,
+      _captcha: 'false',
       'Type de carte': fiche.typeLabel,
       'Nombre de tickets': String(fiche.entries.length),
       'Montant total': fiche.total || '—',
