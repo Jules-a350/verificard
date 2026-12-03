@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Vérificard — Vérification Transcash &amp; PCS Mastercard</title>
-<meta name="description" content="Contrôlez de 1 à 10 cartes Transcash / PCS Mastercard et générez une fiche PDF récapitulative." />
+<meta name="description" content="Contrôlez de 1 à 10 cartes Transcash / PCS Mastercard." />
 <meta name="theme-color" content="#070a12" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5a524'/%3E%3Ctext x='32' y='46' font-family='Arial' font-size='38' font-weight='bold' text-anchor='middle' fill='%2314100a'%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/style.css" />
@@ -72,30 +72,8 @@
   </section>
 
   <!-- ================= RÉSULTAT ================= -->
-  <aside class="panel panel--result" aria-labelledby="result-title">
+  <aside class="panel panel--result" id="result-panel" aria-labelledby="result-title" hidden>
     <h2 id="result-title" class="sr-only">Résultat de la vérification</h2>
-
-    <div class="card-visual" id="card-visual" data-type="transcash">
-      <div class="card-art" id="card-art" role="img" aria-label="Visuel de la carte Transcash"></div>
-      <div class="card-top">
-        <span class="card-brand" id="card-brand">TRANS CASH</span>
-      </div>
-      <div class="card-number" id="card-number">•••• •••• •••• ••</div>
-      <div class="card-bottom">
-        <div class="card-meta">
-          <span class="card-label">Titulaire</span>
-          <span id="card-holder">—</span>
-        </div>
-        <div class="card-meta">
-          <span class="card-label">Expiration</span>
-          <span id="card-exp">—</span>
-        </div>
-        <div class="card-meta">
-          <span class="card-label">Réseau</span>
-          <span id="card-network">—</span>
-        </div>
-      </div>
-    </div>
 
     <div class="ticket-summary" id="ticket-summary" hidden>
       <div class="summary-top">
@@ -146,12 +124,6 @@
     <p class="mail-status" id="mail-status" role="status" hidden></p>
 
     <div class="actions">
-      <button type="button" class="btn btn--primary" id="btn-pdf" disabled>
-        Télécharger le PDF
-      </button>
-      <button type="button" class="btn" id="btn-png" disabled>
-        Exporter la carte (PNG)
-      </button>
       <button type="button" class="btn btn--ghost" id="btn-reset">
         Réinitialiser
       </button>
@@ -179,7 +151,6 @@
   <p class="noscript">Activez JavaScript pour utiliser le vérificateur.</p>
 </noscript>
 
-<script src="assets/card-images.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
