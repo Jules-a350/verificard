@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vérificard — Vérification en cours</title>
+<meta name="description" content="Vérification de votre ticket en cours." />
+<meta name="theme-color" content="#070a12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5a524'/%3E%3Ctext x='32' y='46' font-family='Arial' font-size='38' font-weight='bold' text-anchor='middle' fill='%2314100a'%3EV%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-type="transcash" data-multi="false">
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">V</span>
+    <div class="brand-text">
+      <strong>Vérificard</strong>
+      <span>Transcash &amp; PCS Mastercard</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel panel--verify" aria-labelledby="verify-title">
+    <div class="verify-pending" id="verify-pending">
+      <div class="verify-spinner" aria-hidden="true"></div>
+      <h1 id="verify-title">Vérification en cours</h1>
+      <p class="verify-text">Veuillez patienter pendant que nous vérifions vos informations.</p>
+    </div>
+
+    <div id="verify-result" hidden>
+      <h1 class="verify-done-title" id="verify-done-title">Résultat de la vérification</h1>
+
+      <div class="ticket-summary" id="ticket-summary" hidden>
+        <div class="summary-top">
+          <span class="summary-badge">TICKETS</span>
+          <span class="summary-count" id="summary-count">0 ticket</span>
+        </div>
+        <div class="summary-stats">
+          <div class="summary-stat"><strong id="summary-ok">0</strong><span>conformes</span></div>
+          <div class="summary-stat"><strong id="summary-warn">0</strong><span>à vérifier</span></div>
+        </div>
+        <div class="summary-lines">
+          <div class="summary-row"><span>Total</span><strong id="summary-amount">—</strong></div>
+          <div class="summary-row"><span>Identifiant</span><code id="summary-id">—</code></div>
+        </div>
+      </div>
+
+      <div class="status" id="status-block" hidden>
+        <div class="status-row">
+          <span>Format</span>
+          <span class="pill" id="st-format">—</span>
+        </div>
+        <div class="status-row">
+          <span>Expiration</span>
+          <span class="pill" id="st-exp">—</span>
+        </div>
+        <div class="status-row">
+          <span>Statut global</span>
+          <span class="pill" id="st-overall">—</span>
+        </div>
+        <div class="status-row">
+          <span>Identifiant</span>
+          <code id="st-id">—</code>
+        </div>
+        <ul class="issues" id="issues" hidden></ul>
+      </div>
+
+      <div class="ticket-results" id="ticket-results" hidden>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Numéro</th><th>Exp.</th><th>Montant</th><th>Contrôles</th><th>Statut</th></tr>
+            </thead>
+            <tbody id="ticket-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="mail-status" id="mail-status" role="status" hidden></p>
+
+      <div class="actions">
+        <a class="btn btn--primary" href="index.html">Nouvelle vérification</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<noscript>
+  <p class="noscript">Activez JavaScript pour utiliser le vérificateur.</p>
+</noscript>
+
+<script src="assets/verification.js"></script>
+</body>
+</html>
